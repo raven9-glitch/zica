@@ -1,0 +1,19 @@
+# Drum configuration example.
+# Copy this to config.toml and edit. config.toml is gitignored.
+
+[drum]
+name = "drum-1"
+location = "Makerere"
+
+[network]
+interface = "lan"
+listen_port = 4242
+
+[storage]
+bundle_dir = "~/.zica/bundles"
+max_bundles = 500
+ttl_seconds = 86400
+
+[policy]
+accept_strangers = false
+rate_limit_per_min = 20

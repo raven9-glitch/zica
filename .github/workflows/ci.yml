@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run core modules
+        run: |
+          python app/core/identity.py
+          python app/core/contacts.py
+          python app/core/outbox.py
+          python app/core/mesh.py
+          python app/core/guards.py
+      - name: Run skeleton tests
+        run: python tests/test_outbox.py

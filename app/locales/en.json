@@ -1,0 +1,20 @@
+{
+  "app_name": "ZICA",
+  "tagline": "Zero Internet Chat App",
+  "nearby": "Who is near",
+  "chats": "Chats",
+  "pair": "Pair",
+  "settings": "Settings",
+  "send": "Send",
+  "sent": "sent",
+  "carried": "carried",
+  "delivered": "delivered",
+  "language": "Language",
+  "radio_only": "Radio only",
+  "internet_boost": "Internet boost",
+  "recovery": "Recovery phrase",
+  "search": "Search people",
+  "paired": "paired",
+  "stranger": "new",
+  "back": "Back"
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+relay/config.toml
+*.keystore
+.env

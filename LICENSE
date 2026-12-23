@@ -1,0 +1,12 @@
+ZICA — Zero Internet Chat App
+Copyright (C) 2026 ZICA contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+FULL GPLv3 TEXT: fetch it later with:
+    curl -o LICENSE https://www.gnu.org/licenses/gpl-3.0.txt
+
+Or read it at: https://www.gnu.org/licenses/gpl-3.0.html
