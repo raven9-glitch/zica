@@ -1,4 +1,4 @@
-"""Outbox: real SQLite queue with dedupe, TTL, receipts."""
+"""Outbox: real SQLite queue with dedupe, TTL, receipts, and history."""
 import os
 import time
 import uuid
@@ -48,8 +48,15 @@ def get_pending():
     return rows
 
 
+def get_history(to_hash):
+    init()
+    conn = _connect()
+    rows = conn.execute("SELECT text, status FROM outbox WHERE to_hash = ? ORDER BY created ASC", (to_hash,)).fetchall()
+    conn.close()
+    return rows
+
+
 if __name__ == "__main__":
     msg = queue_message("e4a254c5a4ab6992cc1ebdd1f17afb43", "Oli otya?")
-    print("OUTBOX: pending =", get_pending())
+    print("OUTBOX: history =", get_history("e4a254c5a4ab6992cc1ebdd1f17afb43"))
     mark_delivered(msg)
-    print("OUTBOX: pending after delivery =", get_pending())
