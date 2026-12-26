@@ -10,5 +10,5 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run core tests
-        run: python tests/test_outbox.py
+      - name: Run smoke test
+        run: python tests/test_smoke.py

@@ -184,6 +184,20 @@ STATUS = [
 
 engine = mesh_engine.MeshEngine()
 
+
+def boot_banner():
+    print("""
+    ╔══════════════════════════════════════════════════════════════╗
+    ║   ZICA — Zero Internet Chat App                              ║
+    ║   RSSA Ltd                                                   ║
+    ║   Offline-first mesh messaging                               ║
+    ╚══════════════════════════════════════════════════════════════╝
+    """)
+    print("  [*] Loading identity...")
+    print("  [*] Starting Reticulum mesh node...")
+    print("  [*] Opening UI...")
+    print("  [✓] ZICA ready.\n")
+
 class ZicaNodeApp(App):
     pulse_alpha = NumericProperty(1.0)
     current_theme = StringProperty('light')
@@ -197,6 +211,7 @@ class ZicaNodeApp(App):
     theme_bubble_me = ListProperty([1, 0.541, 0, 1])
 
     def build(self):
+        boot_banner()
         Window.clearcolor = self.theme_bg
         Clock.schedule_interval(self.pulse_dot, 0.8)
         
@@ -229,6 +244,7 @@ class ZicaNodeApp(App):
             self.theme_surface_variant = [0.918, 0.941, 0.973, 1]; self.theme_outline = [0.847, 0.878, 0.925, 1]
             self.theme_text = [0.039, 0.059, 0.094, 1]; self.theme_muted = [0.290, 0.353, 0.447, 1]
             self.theme_primary = [1, 0.541, 0, 1]; self.theme_bubble_me = [1, 0.541, 0, 1]
+        boot_banner()
         Window.clearcolor = self.theme_bg
 
 class TabBar(BoxLayout):
