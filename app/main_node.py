@@ -12,9 +12,14 @@ from kivy.lang import Builder
 from kivy.properties import ListProperty, StringProperty, NumericProperty, BooleanProperty
 from kivy.clock import Clock
 import sys, os
+_banner_shown = False
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "core"))
 import identity, contacts, outbox, mesh_engine
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import crash_logger, guards, version_check, sneakernet
+from ui.onboarding import OnboardingScreen, should_show_onboarding
+from transports import lora
 
 # --- KV Styling (References Python Classes Below) ---
 Builder.load_string("""
@@ -186,6 +191,10 @@ engine = mesh_engine.MeshEngine()
 
 
 def boot_banner():
+    global _banner_shown
+    if _banner_shown:
+        return
+    _banner_shown = True
     print("""
     ╔══════════════════════════════════════════════════════════════╗
     ║   ZICA — Zero Internet Chat App                              ║
@@ -213,9 +222,13 @@ class ZicaNodeApp(App):
     def build(self):
         boot_banner()
         Window.clearcolor = self.theme_bg
+        crash_logger.install_crash_handler()
+        lora.init_lora()
         Clock.schedule_interval(self.pulse_dot, 0.8)
         
         sm = ScreenManager()
+        if should_show_onboarding():
+            sm.add_widget(OnboardingScreen(name="onboarding"))
         sm.add_widget(NearbyScreen(name="nearby"))
         sm.add_widget(ChatsScreen(name="chats"))
         sm.add_widget(StatusScreen(name="status"))
@@ -402,6 +415,8 @@ class ChatDetailScreen(Screen):
     def send_msg(self, instance):
         text = self.txt_input.text.strip()
         if not text or not self.current_hash: return
+        if not guards.check_rate_limit(self.current_hash):
+            return
         outbox.queue_message(self.current_hash, text)
         self.add_bubble(text, True, "now")
         self.txt_input.text = ""
@@ -443,6 +458,12 @@ class SettingsScreen(Screen):
         switch_row.add_widget(sw)
         layout.add_widget(switch_row)
 
+        export_btn = Button(text="Export Bundles to USB", size_hint_y=0.1, background_normal="", background_color=(0.24,0.86,0.52,1), color=(1,1,1,1), bold=True)
+        export_btn.bind(on_press=lambda x: sneakernet.export_bundles(os.path.expanduser("~/zica_export.json")))
+        layout.add_widget(export_btn)
+        import_btn = Button(text="Import Bundles from USB", size_hint_y=0.1, background_normal="", background_color=(0.118,0.565,1,1), color=(1,1,1,1), bold=True)
+        import_btn.bind(on_press=lambda x: sneakernet.import_bundles(os.path.expanduser("~/zica_export.json")))
+        layout.add_widget(import_btn)
         theme_btn = Button(text="Toggle Theme (Light/Dark)", background_normal="", background_color=app.theme_primary, color=[1,1,1,1], bold=True, size_hint_y=0.1)
         theme_btn.bind(on_press=lambda x: app.toggle_theme())
         layout.add_widget(theme_btn)

@@ -1,0 +1,6 @@
+{
+  "latest": "0.3.0",
+  "min_required": "0.2.0",
+  "url": "https://github.com/raven9-glitch/zica/releases",
+  "notes": "Added LoRa, sneakernet, crash logging, onboarding."
+}

@@ -1,20 +1,13 @@
 {
-  "app_name": "ZICA",
-  "tagline": "Zero Internet Chat App",
-  "nearby": "Who is near",
+  "nearby": "Nearby",
   "chats": "Chats",
-  "pair": "Pair",
+  "profile": "Profile",
   "settings": "Settings",
+  "no_peers": "No peers found. Turn on hotspot.",
+  "paired": "PAIRED",
   "send": "Send",
-  "sent": "sent",
-  "carried": "carried",
-  "delivered": "delivered",
-  "language": "Language",
-  "radio_only": "Radio only",
-  "internet_boost": "Internet boost",
-  "recovery": "Recovery phrase",
-  "search": "Search people",
-  "paired": "paired",
-  "stranger": "new",
-  "back": "Back"
+  "write": "Write message...",
+  "radio_only": "Radio Only",
+  "internet_boost": "Internet Boost",
+  "toggle_theme": "Toggle Theme"
 }

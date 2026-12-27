@@ -1,2 +1,5 @@
-rns>=1.6.0
-kivy>=2.3.0
+kivy>=2.2.1
+rns>=0.8.9
+pycryptodome>=3.19.0
+plyer>=2.1.0
+Pillow>=10.0.0

@@ -1,20 +1,13 @@
 {
-  "app_name": "ZICA",
-  "tagline": "Chat App Awatali Yintaneeti",
   "nearby": "Abali kumpi",
   "chats": "Emboozi",
-  "pair": "Gatta",
+  "profile": "Profile",
   "settings": "Entegeka",
-  "send": "Sindika",
-  "sent": "kisindikiddwa",
-  "carried": "kitwalibwa",
-  "delivered": "kituuse",
-  "language": "Olulimi",
-  "radio_only": "Radio yokka",
-  "internet_boost": "Yintaneeti eyongera",
-  "recovery": "Ekigambo kyokuddamu",
-  "search": "Noonya abantu",
-  "paired": "kigattiddwa",
-  "stranger": "mupya",
-  "back": "Ddayo"
+  "no_peers": "Tewali bantu. Waka hotspot.",
+  "paired": "GATIBWA",
+  "send": "Weereza",
+  "write": "Wandiika...",
+  "radio_only": "Redio Yokka",
+  "internet_boost": "Internet Boost",
+  "toggle_theme": "Kyusa Ekirango"
 }
