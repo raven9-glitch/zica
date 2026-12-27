@@ -17,8 +17,10 @@ _banner_shown = False
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "core"))
 import identity, contacts, outbox, mesh_engine
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import crash_logger, guards, version_check, sneakernet
+import crash_logger, guards, version_check, sneakernet, profile, profile
 from ui.onboarding import OnboardingScreen, should_show_onboarding
+from ui.board import BoardWidget
+from ui.board import BoardWidget
 from transports import lora
 
 # --- KV Styling (References Python Classes Below) ---
@@ -281,8 +283,8 @@ class NearbyScreen(Screen):
         
         sbar = BoxLayout(size_hint_y=0.05, spacing=10)
         sbar.add_widget(PulsingDot())
-        sbar.add_widget(Label(text="RADIO · NO SIM", color=app.theme_muted, font_size="10sp"))
-        sbar.add_widget(Label(text="84%", color=app.theme_muted, font_size="10sp", halign="right"))
+        sbar.add_widget(Label(text="MESH NODE · LOCAL", color=app.theme_muted, font_size="10sp"))
+        sbar.add_widget(Label(text="", color=app.theme_muted, font_size="10sp", halign="right"))
         layout.add_widget(sbar)
 
         appbar = BoxLayout(size_hint_y=0.1, spacing=10)
@@ -315,7 +317,7 @@ class ChatsScreen(Screen):
         
         sbar = BoxLayout(size_hint_y=0.05, spacing=10)
         sbar.add_widget(PulsingDot())
-        sbar.add_widget(Label(text="RADIO · NO SIM", color=app.theme_muted, font_size="10sp"))
+        sbar.add_widget(Label(text="MESH NODE · LOCAL", color=app.theme_muted, font_size="10sp"))
         layout.add_widget(sbar)
 
         appbar = BoxLayout(size_hint_y=0.1, spacing=10)
@@ -357,7 +359,7 @@ class ChatsScreen(Screen):
 class StatusScreen(Screen):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.add_widget(Label(text="Status / Stories\n(Coming soon)", color=App.get_running_app().theme_muted, font_size="20sp"))
+        self.add_widget(BoardWidget())
 
 class ChatDetailScreen(Screen):
     def __init__(self, **kwargs):
@@ -368,7 +370,7 @@ class ChatDetailScreen(Screen):
         
         sbar = BoxLayout(size_hint_y=0.05, spacing=10)
         sbar.add_widget(PulsingDot())
-        sbar.add_widget(Label(text="RADIO · NO SIM", color=app.theme_muted, font_size="10sp"))
+        sbar.add_widget(Label(text="MESH NODE · LOCAL", color=app.theme_muted, font_size="10sp"))
         layout.add_widget(sbar)
 
         self.header = BoxLayout(size_hint_y=0.1, spacing=10)
@@ -427,8 +429,8 @@ class ProfileScreen(Screen):
         layout = BoxLayout(orientation="vertical", padding=20, spacing=15)
         app = App.get_running_app()
         layout.add_widget(Avatar(initial="N", bg_color=app.theme_primary, size=[80,80]))
-        layout.add_widget(Label(text="Nakato", color=app.theme_text, font_size="24sp", bold=True, halign="center"))
-        layout.add_widget(Label(text="7F3A·9C21·D4E8", color=app.theme_muted, font_size="12sp", halign="center"))
+        layout.add_widget(Label(text=profile.get_name(), color=app.theme_text, font_size="24sp", bold=True, halign="center"))
+        layout.add_widget(Label(text=profile.get_code(), color=app.theme_muted, font_size="12sp", halign="center"))
         
         stats = BoxLayout(spacing=10, size_hint_y=0.1)
         stats.add_widget(Label(text="4\nChats", color=app.theme_text, font_size="12sp", bold=True, halign="center"))
