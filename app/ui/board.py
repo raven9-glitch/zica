@@ -1,5 +1,5 @@
-"""Board: real local status board (post + view)."""
 import os, json, time
+from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.label import Label
@@ -12,6 +12,9 @@ def _load():
     return []
 def _save(p):
     json.dump(p, open(BOARD, "w"))
+def _txt():
+    a = App.get_running_app()
+    return getattr(a, "theme_text", (0, 0, 0, 1))
 class BoardWidget(BoxLayout):
     def __init__(self, **kw):
         super().__init__(orientation="vertical", padding=15, spacing=10, **kw)
@@ -30,8 +33,9 @@ class BoardWidget(BoxLayout):
         self.refresh()
     def refresh(self):
         self.list.clear_widgets()
+        tc = _txt()
         for p in _load():
-            self.list.add_widget(Label(text=p["name"] + ": " + p["text"], size_hint_y=None, height=40, color=(0.2,0.2,0.2,1), halign="left"))
+            self.list.add_widget(Label(text=p["name"] + ": " + p["text"], size_hint_y=None, height=40, color=tc, halign="left"))
     def post(self, *a):
         t = self.inp.text.strip()
         if not t:

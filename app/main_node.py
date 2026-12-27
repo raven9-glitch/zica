@@ -6,6 +6,7 @@ from kivy.uix.button import Button
 from kivy.uix.label import Label
 from kivy.uix.textinput import TextInput
 from kivy.uix.scrollview import ScrollView
+from kivy.core.clipboard import Clipboard
 from kivy.uix.widget import Widget
 from kivy.core.window import Window
 from kivy.lang import Builder
@@ -17,9 +18,10 @@ _banner_shown = False
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "core"))
 import identity, contacts, outbox, mesh_engine
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import crash_logger, guards, version_check, sneakernet, profile, profile
+import crash_logger, guards, version_check, sneakernet, profile, config, security, chatops, directory, metrics, profile
 from ui.onboarding import OnboardingScreen, should_show_onboarding
 from ui.board import BoardWidget
+from ui.pin_screen import PinScreen
 from ui.board import BoardWidget
 from transports import lora
 
@@ -229,6 +231,8 @@ class ZicaNodeApp(App):
         Clock.schedule_interval(self.pulse_dot, 0.8)
         
         sm = ScreenManager()
+        if security.has_pin():
+            sm.add_widget(PinScreen(name="pin"))
         if should_show_onboarding():
             sm.add_widget(OnboardingScreen(name="onboarding"))
         sm.add_widget(NearbyScreen(name="nearby"))
@@ -296,7 +300,7 @@ class NearbyScreen(Screen):
         content = BoxLayout(orientation="vertical", spacing=8, size_hint_y=None)
         content.bind(minimum_height=content.setter("height"))
         
-        for p in PEOPLE:
+        for p in directory.list_peers():
             card = BoxLayout(orientation="horizontal", size_hint_y=None, height=60, spacing=10, padding=5)
             card.add_widget(Avatar(initial=p["name"][0], bg_color=p["color"]))
             info = BoxLayout(orientation="vertical")
@@ -377,6 +381,13 @@ class ChatDetailScreen(Screen):
         self.header.add_widget(Label(text="Mukasa\nMbarara · 270 km · B12D·44A7", color=app.theme_text, font_size="14sp", bold=True, halign="left", valign="top"))
         self.header.add_widget(Pill(text="FAR", bg_color=[1, 0.690, 0.125, 1]))
         layout.add_widget(self.header)
+        ctrl = BoxLayout(size_hint_y=0.07, spacing=5)
+        clear_btn = Button(text="Clear", background_normal="", background_color=(1,0.69,0.125,1), color=(0,0,0,1), bold=True)
+        clear_btn.bind(on_press=lambda x: (chatops.clear_chat(self.current_hash), self.msg_list.clear_widgets()))
+        block_btn = Button(text="Block", background_normal="", background_color=(1,0.30,0.18,1), color=(1,1,1,1), bold=True)
+        block_btn.bind(on_press=lambda x: chatops.block(self.current_hash))
+        ctrl.add_widget(clear_btn); ctrl.add_widget(block_btn)
+        layout.add_widget(ctrl)
         
         self.msg_area = ScrollView()
         self.msg_list = BoxLayout(orientation="vertical", spacing=8, size_hint_y=None, padding=10)
@@ -431,6 +442,10 @@ class ProfileScreen(Screen):
         layout.add_widget(Avatar(initial="N", bg_color=app.theme_primary, size=[80,80]))
         layout.add_widget(Label(text=profile.get_name(), color=app.theme_text, font_size="24sp", bold=True, halign="center"))
         layout.add_widget(Label(text=profile.get_code(), color=app.theme_muted, font_size="12sp", halign="center"))
+        copy_btn = Button(text="Copy Code", size_hint_y=0.08, background_normal="", background_color=(0.118,0.565,1,1), color=(1,1,1,1), bold=True)
+        copy_btn.bind(on_press=lambda x: Clipboard.copy(profile.get_code()))
+        layout.add_widget(copy_btn)
+        layout.add_widget(Label(text=metrics.summary(), color=(0.29,0.35,0.45,1), font_size="12sp", size_hint_y=0.08))
         
         stats = BoxLayout(spacing=10, size_hint_y=0.1)
         stats.add_widget(Label(text="4\nChats", color=app.theme_text, font_size="12sp", bold=True, halign="center"))
@@ -460,6 +475,17 @@ class SettingsScreen(Screen):
         switch_row.add_widget(sw)
         layout.add_widget(switch_row)
 
+        radio_btn = Button(text="Radio Only: " + ("ON" if config.get("radio_only") else "OFF"), size_hint_y=0.07, background_normal="", background_color=(0.95,0.96,0.98,1), color=(0.1,0.1,0.1,1), bold=True)
+        radio_btn.bind(on_press=lambda b: (config.set("radio_only", not config.get("radio_only")), setattr(b, "text", "Radio Only: " + ("ON" if config.get("radio_only") else "OFF"))))
+        layout.add_widget(radio_btn)
+        boost_btn = Button(text="Internet Boost: " + ("ON" if config.get("internet_boost") else "OFF"), size_hint_y=0.07, background_normal="", background_color=(0.95,0.96,0.98,1), color=(0.1,0.1,0.1,1), bold=True)
+        boost_btn.bind(on_press=lambda b: (config.set("internet_boost", not config.get("internet_boost")), setattr(b, "text", "Internet Boost: " + ("ON" if config.get("internet_boost") else "OFF"))))
+        layout.add_widget(boost_btn)
+        pin_input = TextInput(hint_text="Set new PIN", password=True, multiline=False, size_hint_y=0.07)
+        setpin_btn = Button(text="Set PIN", size_hint_y=0.07, background_normal="", background_color=(0.545,0.361,0.965,1), color=(1,1,1,1), bold=True)
+        setpin_btn.bind(on_press=lambda x: security.set_pin(pin_input.text.strip()))
+        layout.add_widget(pin_input)
+        layout.add_widget(setpin_btn)
         export_btn = Button(text="Export Bundles to USB", size_hint_y=0.1, background_normal="", background_color=(0.24,0.86,0.52,1), color=(1,1,1,1), bold=True)
         export_btn.bind(on_press=lambda x: sneakernet.export_bundles(os.path.expanduser("~/zica_export.json")))
         layout.add_widget(export_btn)

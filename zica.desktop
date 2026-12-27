@@ -2,6 +2,7 @@
 Name=ZICA
 Comment=Zero Internet Chat App - RSSA Ltd
 Exec=/home/raven/zica/run_linux.sh
+Icon=/home/raven/zica/assets/icon.png
 Terminal=false
 Type=Application
 Categories=Network;Chat;

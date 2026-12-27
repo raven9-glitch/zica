@@ -1,0 +1,4 @@
+copy_btn = Button(text="Copy Code", size_hint_y=0.08, background_normal="", background_color=(0.118,0.565,1,1), color=(1,1,1,1), bold=True)
+copy_btn.bind(on_press=lambda x: Clipboard.copy(profile.get_code()))
+layout.add_widget(copy_btn)
+layout.add_widget(Label(text=metrics.summary(), color=App.get_running_app().theme_text, font_size="12sp", size_hint_y=0.08))

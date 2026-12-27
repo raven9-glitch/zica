@@ -1,0 +1,2 @@
+if security.has_pin():
+    sm.add_widget(PinScreen(name="pin"))

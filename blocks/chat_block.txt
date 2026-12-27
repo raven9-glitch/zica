@@ -1,0 +1,7 @@
+ctrl = BoxLayout(size_hint_y=0.07, spacing=5)
+clear_btn = Button(text="Clear", background_normal="", background_color=(1,0.69,0.125,1), color=(0,0,0,1), bold=True)
+clear_btn.bind(on_press=lambda x: (chatops.clear_chat(self.current_hash), self.msg_list.clear_widgets()))
+block_btn = Button(text="Block", background_normal="", background_color=(1,0.30,0.18,1), color=(1,1,1,1), bold=True)
+block_btn.bind(on_press=lambda x: chatops.block(self.current_hash))
+ctrl.add_widget(clear_btn); ctrl.add_widget(block_btn)
+layout.add_widget(ctrl)
