@@ -1,12 +1,16 @@
+```text
 +----------------------------------------------------------+
 |                    RSSA LTD PRESENTS                     |
 |                                                          |
 |                         Z I C A                          |
+|                                                          |
 |                  ZERO INTERNET CHAT APP                  |
 |                                                          |
-|          DECENTRALIZED / ENCRYPTED / RESILIENT           |
+|           DECENTRALIZED  ENCRYPTED  RESILIENT            |
+|                                                          |
 |              COMMUNICATION WITHOUT BORDERS               |
 +----------------------------------------------------------+
+```
 
 # RSSA LTD PRESENTS
 ## ZICA - Zero Internet Chat App
