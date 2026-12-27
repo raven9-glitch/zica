@@ -6,7 +6,7 @@ Only the latest release is supported with security updates.
 ## Reporting a Vulnerability
 ZICA takes security seriously. If you find a vulnerability, **do not open a public issue**.
 
-Please email security concerns to: [jovanraven9@gmail.com]
+Please email security concerns to: [rssauganda@gmail.com]
 Or use GitHub Private Vulnerability Reporting.
 
 ## What we protect

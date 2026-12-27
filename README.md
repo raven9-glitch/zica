@@ -1,30 +1,30 @@
-██████╗ ███████╗███████╗███████╗ █████╗
-██╔══██╗██╔════╝██╔════╝██╔════╝██╔══██╗
-██████╔╝███████╗███████╗███████╗███████║
-██╔══██╗╚════██║╚════██║╚════██║██╔══██║
-██║  ██║███████║███████║███████║██║  ██║
-╚═╝  ╚═╝╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
-        RSSA Ltd · sovereign communication tools
++----------------------------------------------------------+
+|                    RSSA LTD PRESENTS                     |
+|                                                          |
+|                         Z I C A                          |
+|                  ZERO INTERNET CHAT APP                  |
+|                                                          |
+|          DECENTRALIZED / ENCRYPTED / RESILIENT           |
+|              COMMUNICATION WITHOUT BORDERS               |
++----------------------------------------------------------+
 
-███████╗██╗ ██████╗ █████╗
-╚══███╔╝██║██╔════╝██╔══██╗
-  ███╔╝ ██║██║     ███████║
- ███╔╝  ██║██║     ██╔══██║
-███████╗██║╚██████╗██║  ██║
-╚══════╝╚═╝ ═════╝╚═╝  ╚═╝
-        ZICA · Zero Internet Chat App
+# RSSA LTD PRESENTS
+## ZICA - Zero Internet Chat App
 
-# ZICA — Zero Internet Chat App
+**A global vision for communication without internet dependency.**
 
-**Offline-first mesh messaging for communities, organizations, and enterprises.**
-A product of **RSSA Ltd**, built by a Ugandan developer, open to the world.
+ZICA is an open-source, offline-first communication platform developed by **RSSA Ltd**.
+Designed for communities, organizations and individuals worldwide, ZICA makes communication
+possible even when conventional internet and cellular infrastructure are unavailable.
+
+**One world. Independent networks. Communication without borders.**
 
 ## What Works Today (v0.3.0)
-- ✅ Ed25519 identity (signatures) + X25519/AEAD message encryption — drums cannot read payloads
-- ✅ SQLite outbox: queue, dedupe, TTL (30d), receipts, auto-purge
-- ✅ Reticulum store-and-forward over TCP (laptop-to-laptop, proven)
-- ✅ Kivy UI: 5 tabs, light/dark toggle, chat bubbles, EN/LG/SW
-- ✅ Gateway transport selection (LoRa / Wi-Fi / bus), sneakernet USB, crash logging, rate limiting
+- Ed25519 identity (signatures) + X25519/AEAD message encryption - drums cannot read payloads
+- SQLite outbox: queue, dedupe, TTL (30d), receipts, auto-purge
+- Reticulum store-and-forward over TCP (laptop-to-laptop, proven)
+- Kivy UI: 5 tabs, light/dark toggle, chat bubbles, EN/LG/SW
+- Gateway transport selection (LoRa / Wi-Fi / bus), sneakernet USB, crash logging, rate limiting
 
 **Transport honesty:** proven today = Reticulum over TCP. BLE/hotspot = designed, not yet field-tested on two phones. LoRa = config ready, needs hardware (2-10 km typical, up to 30 km hilltop line-of-sight).
 
@@ -43,10 +43,10 @@ A product of **RSSA Ltd**, built by a Ugandan developer, open to the world.
 ## Platforms
 | Platform | Status |
 |---|---|
-| Android 7+ | 🎯 Primary (Buildozer) |
-| Linux | ✅ Works (dev + drum) |
-| Windows / macOS | ✅ Via GitHub Actions runners |
-| iOS | ❌ Foreground-only (Apple blocks background mesh) |
+| Android 7+ | Primary (Buildozer) |
+| Linux | Works (dev + drum) |
+| Windows / macOS | Via GitHub Actions runners |
+| iOS | Foreground-only (Apple blocks background mesh) |
 
 ## Install (Developers)
 ```bash
@@ -63,7 +63,7 @@ Built by **RSSA Ltd** and the **ZICA contributors**. See [CONTRIBUTORS.md](CONTR
 
 ## License & Brand
 - **Code:** AGPLv3 (LICENSE). Forks must stay open.
-- **Brand:** "ZICA" / "RSSA Ltd" reserved (TRADEMARK.md). Fork the code, not the name.
+- **Brand:** ZICA / RSSA Ltd reserved (TRADEMARK.md). Fork the code, not the name.
 
 ## Contact
-Open an issue: github.com/raven9-glitch/zica/issues
+RSSA Ltd - rssauganda@gmail.com - github.com/raven9-glitch/zica

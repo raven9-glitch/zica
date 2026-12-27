@@ -40,4 +40,4 @@
 - **Custom**: USSD gateway, SMS bridge, custom dashboards ($1k+)
 
 ## Contact
-RSSA Ltd — jovanraven9@gmail.com
+RSSA Ltd — rssauganda@gmail.com
