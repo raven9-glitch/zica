@@ -87,7 +87,6 @@
 ├── gateway.py
 ├── LICENSE
 ├── main.py
-├── main.py.bak_window
 ├── MANUAL.md
 ├── NOTICE
 ├── README.md
@@ -95,6 +94,7 @@
 ├── run_linux.sh
 ├── SECURITY.md
 ├── THREAT_MODEL.md
+├── TREE.md
 ├── version.json
 └── zica.desktop
 

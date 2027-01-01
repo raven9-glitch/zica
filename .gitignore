@@ -10,3 +10,14 @@ __pycache__/
 *.log
 .venv/
 zica-venv/
+.buildozer/
+bin/
+__pycache__/
+*.pyc
+*.bak
+*.bak[0-9]
+*.bak_window
+.devscratch/
+.zica/
+.reticulum/
+*.log
