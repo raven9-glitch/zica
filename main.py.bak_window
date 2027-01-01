@@ -1,0 +1,36 @@
+import sys, types
+
+try:
+    import _bz2
+except ImportError:
+    _bz2 = types.ModuleType('_bz2')
+
+    class _BZ2Compressor:
+        def __init__(self, *a, **k):
+            pass
+        def compress(self, d):
+            return d
+        def flush(self):
+            return b''
+
+    class _BZ2Decompressor:
+        def __init__(self, *a, **k):
+            pass
+        def decompress(self, d, *a, **k):
+            return d
+        @property
+        def eof(self):
+            return True
+        @property
+        def unused_data(self):
+            return b''
+
+    _bz2.BZ2Compressor = _BZ2Compressor
+    _bz2.BZ2Decompressor = _BZ2Decompressor
+    sys.modules['_bz2'] = _bz2
+
+"""ZICA launcher: entry point for Buildozer."""
+from app.main_node import ZicaNodeApp
+
+if __name__ == "__main__":
+    ZicaNodeApp().run()

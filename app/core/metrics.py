@@ -1,5 +1,5 @@
 import os, sqlite3
-ZICA = os.path.expanduser("~/.zica")
+ZICA = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 OUTBOX = os.path.join(ZICA, "outbox.db")
 def stats():
     try:

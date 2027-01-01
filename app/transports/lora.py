@@ -1,7 +1,7 @@
 """LoRa transport: RNode interface for long-range text."""
 import os
 
-LORA_CONFIG = os.path.expanduser("~/.zica/lora_config")
+LORA_CONFIG = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica", "lora_config")
 
 def init_lora():
     """Initialize LoRa if config exists."""

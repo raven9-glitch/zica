@@ -2,7 +2,7 @@
 import os
 import sqlite3
 
-ZICA_DIR = os.path.expanduser("~/.zica")
+ZICA_DIR = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 DB_PATH = os.path.join(ZICA_DIR, "contacts.db")
 
 
@@ -60,3 +60,18 @@ if __name__ == "__main__":
     print("CONTACTS: a stranger is", is_known("ffffffffffffffffffffffffffffffff"))
     block("a1b2c3d4e5f60718293a4b5c6d7e8f90")
     print("CONTACTS: after blocking Aisha =", get_contacts())
+
+
+def is_blocked(hash_code):
+    init()
+    c = _connect()
+    r = c.execute("SELECT blocked FROM contacts WHERE hash=?", (hash_code,)).fetchone()
+    c.close()
+    return bool(r and r[0])
+
+def unblock(hash_code):
+    init()
+    c = _connect()
+    c.execute("UPDATE contacts SET blocked=0 WHERE hash=?", (hash_code,))
+    c.commit(); c.close()
+    print("CONTACTS: unblocked", hash_code[:8])

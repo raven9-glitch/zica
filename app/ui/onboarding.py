@@ -5,7 +5,7 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.label import Label
 
-ONBOARDING_DONE = os.path.expanduser("~/.zica/onboarding_done")
+ONBOARDING_DONE = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica", "onboarding_done")
 
 SLIDES = [
     ("Your Secret Code", "This is your identity.\nWrite it down on paper.\nIf you lose it, you lose your account."), 

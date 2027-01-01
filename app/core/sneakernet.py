@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime
 
-ZICA_DIR = os.path.expanduser("~/.zica")
+ZICA_DIR = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 OUTBOX_DB = os.path.join(ZICA_DIR, "outbox.db")
 
 def export_bundles(export_path):

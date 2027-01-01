@@ -1,6 +1,6 @@
 """Profile: real local name + identity code + stats."""
 import os, json
-ZICA = os.path.expanduser("~/.zica")
+ZICA = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 PF = os.path.join(ZICA, "profile.json")
 def _load():
     if os.path.exists(PF):

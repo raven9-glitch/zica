@@ -1,3 +1,4 @@
+from core import outbox, mesh_engine
 """Chat screen: conversation with one person."""
 
 def open_chat(name):

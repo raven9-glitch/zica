@@ -5,7 +5,7 @@ from kivy.uix.button import Button
 from kivy.uix.label import Label
 from kivy.uix.textinput import TextInput
 from kivy.uix.scrollview import ScrollView
-BOARD = os.path.expanduser("~/.zica/board.json")
+BOARD = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica", "board.json")
 def _load():
     if os.path.exists(BOARD):
         return json.load(open(BOARD))

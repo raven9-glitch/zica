@@ -4,7 +4,7 @@ import traceback
 import os
 from datetime import datetime
 
-CRASH_LOG = os.path.expanduser("~/.zica/crash_log.txt")
+CRASH_LOG = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica", "crash_log.txt")
 
 def log_crash(exc_type, exc_value, exc_traceback):
     """Write crash details to ~/.zica/crash_log.txt."""

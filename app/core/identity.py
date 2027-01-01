@@ -2,7 +2,7 @@
 import os
 import RNS
 
-ZICA_DIR = os.path.expanduser("~/.zica")
+ZICA_DIR = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 IDENTITY_FILE = os.path.join(ZICA_DIR, "identity")
 
 

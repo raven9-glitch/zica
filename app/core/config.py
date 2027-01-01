@@ -1,5 +1,9 @@
 import os, json
-ZICA = os.path.expanduser("~/.zica")
+import sys
+if sys.platform == "android":
+    ZICA = "/data/user/0/com.rssa.zica.zica/files/.zica"
+else:
+    ZICA = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 CFG = os.path.join(ZICA, "config.json")
 def _load():
     if os.path.exists(CFG):

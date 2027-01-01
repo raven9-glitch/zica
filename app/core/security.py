@@ -1,5 +1,5 @@
 import os, hashlib
-ZICA = os.path.expanduser("~/.zica")
+ZICA = os.path.join(os.environ.get("ANDROID_PRIVATE", os.path.expanduser("~")), ".zica")
 PIN = os.path.join(ZICA, "pin")
 def _h(p):
     return hashlib.sha256(p.encode()).hexdigest()
