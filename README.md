@@ -18,7 +18,7 @@ Every phone is a node. A laptop can act as a drum: a store-and-forward point tha
 
 Developed by RSSA Ltd, Uganda. GPLv3.
 
-## Status - v0.1 developer preview
+## Status - v0.2.1 developer preview
 
 | Platform | State |
 |---|---|
