@@ -7,7 +7,7 @@ def test_outbox():
     h = "ci_test_hash_0001"
     outbox.queue_message(h, "hello from CI")
     hist = outbox.get_history(h)
-    assert any("hello from CI" in row[0] for row in hist)
+    assert any("hello from CI" in str(row[1]) for row in hist)
     print("TEST PASSED: outbox round-trip")
 
 if __name__ == "__main__":
