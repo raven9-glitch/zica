@@ -151,7 +151,7 @@ AttributeError: ChatDetailScreen object has no attribute send3
 | AutoInterface discovers peers | EPERM on link-local send, echo timeout | Issue 7 |
 | tombstones belong to the launched app | monkey lists device-wide tombstones | Issue 9 |
 
-Device: Infinix X6725, Android 15, Mali-G57, arm64.
+Device: Android 15, ARM64, Mali GPU.
 
 ## Build notes
 
@@ -173,3 +173,70 @@ Device: Infinix X6725, Android 15, Mali-G57, arm64.
 ## What evidence would close an entry
 
 A logcat line from a real device, the commit that changed the behaviour, and the exact steps to reproduce. Change Verified to yes only with all three.
+
+---
+
+## Issue 11 - Android sandbox and peer discovery
+
+**Observed** Announces 1 to 19 fired every 15 seconds. No peer line was ever logged on either phone.
+
+**Mechanism** Each Android app runs under its own UID in a sandbox. The Wi-Fi stack filters inbound multicast for power saving unless the app holds a MulticastLock. The lock is granted by the system Wi-Fi service over IPC, and only if the manifest declares CHANGE_WIFI_MULTICAST_STATE. Our manifest lacked it, so the lock request threw SecurityException and inbound multicast stayed filtered. The app could shout but not hear.
+
+**Fix attempted** Added the permission to buildozer.spec and acquired the lock before Reticulum startup.
+**Verified** The SecurityException is logged. Acquisition after the fix is not yet confirmed by a log.
+**Status** open. Fallback is explicit TCP.
+
+## Issue 12 - Hotspot change crashes the app until data is cleared
+
+**Observed** Phone A hosts a hotspot and Phone B joins it. The app on the hotspot phone crashes. After disconnecting it still will not start. Clearing app data and cache restores launch. Reported by the builder, log capture pending.
+
+**Mechanism, inferred** Hotspot mode switches the active interface from wlan0 to an access-point interface. Sockets and state bound to the old interface become invalid. Clearing data removes the Reticulum config and the identity, which is why a fresh start works. Note the cost, clearing data deletes the identity and contacts.
+
+**Fix** none yet. Workaround is clear data and cache, with the identity loss warning. Proper fix is interface change handling or clean reinitialisation.
+**Verified** behavior reported, log pending.
+**Status** open.
+
+## Issue 13 - Drum address saves but is never dialed
+
+**Observed** The drum address field in Settings saves without error, yet the phone never connects to the drum.
+
+**Mechanism, code inspection** config.set persists the address correctly. The drum client only learns drums from received announces. No code path dials the saved address over TCP. With multicast blocked, no drum announce arrives, so the saved address is never used.
+
+**Fix** none yet. The saved address is a placeholder for explicit TCP dialing, under development.
+**Verified** yes by code inspection. Device log pending.
+**Status** open.
+
+## Issue 14 - Raw OS reasons multicast is blocked
+
+**Observed** SecurityException from WifiServiceImpl when acquiring MulticastLock, plus AutoInterface carrier loss with Operation not permitted on wlan0.
+
+**Raw reasons**
+- Power saving. The Wi-Fi stack drops multicast frames unless a MulticastLock is held, to protect battery.
+- System server enforcement. The lock is granted by the Wi-Fi service in the system server, which checks the calling UID against the manifest permission.
+- Sandbox isolation. Apps cannot touch the Wi-Fi driver directly, every privileged network operation goes through a system service.
+- Hotspot behaviour. Many phone hotspots isolate clients or drop multicast between them, inferred, not yet proven on our setup.
+- Firmware filtering. Some Wi-Fi chips filter multicast below the OS, independent of permissions, inferred.
+
+**Correction** CHANGE_WIFI_MULTICAST_STATE is a normal install-time permission, not a signature permission. The exception happened because the manifest lacked it.
+**Verified** the exception and carrier loss are logged. Firmware and hotspot isolation remain inferred.
+**Status** open. TCP fallback is the reliable path.
+
+## Issue 15 - Linux node not discovered by phones
+
+**Observed** The Linux desktop announces on the local network. A phone on the same network never lists it.
+
+**Mechanism** Discovery is multicast. The phone cannot receive multicast while the lock is unheld, so the desktop announce never reaches it. The desktop is not doing anything wrong, the receive side is blocked. Both sides must also be on the same local network segment, and hotspot client isolation can break that even when association succeeds.
+
+**Why phones would connect** With a working MulticastLock on the phone, or with explicit TCP where the phone dials the desktop address, discovery and delivery no longer depend on multicast.
+**Verified** Linux announces are logged. Phone receive failure is consistent with Issue 11.
+**Status** open. TCP fallback under development.
+
+## Issue 16 - Two phones on one hotspot do not connect
+
+**Observed** Phone A hosts, Phone B joins. Both announce. Neither lists the other.
+
+**Mechanism, inferred** Both receive sides are filtered, so neither hears the other. Hotspot client isolation may additionally drop traffic between clients. The announces leave but never arrive.
+
+**Why they would connect** If both hold working locks, each announce is received and the peer shows NEAR. Or one phone runs a TCP server and the other dials it, removing multicast from the path entirely.
+**Verified** no. This is the next field test.
+**Status** open.
