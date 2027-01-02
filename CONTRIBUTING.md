@@ -1,39 +1,41 @@
 # Contributing to ZICA
 
-**Thank you for helping build sovereign communication tools.**
+## The evidence rule
+Every claim in this repo carries a log line. If you report a bug, paste the exact lines. If you fix a bug, paste the lines that prove the fix. No log, no merge for behavior claims.
 
-## Code of Conduct
-Be respectful. Assume good intent. Ship working code.
+## Setup, fish
 
-## How to Contribute
-1. Fork the repo
-2. Create a feature branch: `git checkout -b feat/your-feature`
-3. Write tests for new code
-4. Make sure CI passes: `python tests/test_smoke.py`
-5. Submit a Pull Request with a clear description
+    python -m venv ../zica-venv
+    source ../zica-venv/bin/activate.fish
+    pip install -r requirements.txt
+    python main.py
 
-## What We Need Help With
-- **Translations**: add `app/locales/<lang>.json` (Swahili, French, Hausa, Arabic, etc.)
-- **Bug reports**: open an issue with steps to reproduce
-- **Documentation**: improve MANUAL.md, COMMUNITY.md, DEPLOYMENT.md
-- **Security review**: audit the crypto layer, submit findings privately
-- **Hardware testing**: test LoRa, BLE, and long-range links
+## Setup, bash
 
-## Development Setup
-```bash
-git clone https://github.com/raven9-glitch/zica.git
-cd zica
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python app/main_node.py
-```
+    python -m venv ../zica-venv
+    source ../zica-venv/bin/activate
+    pip install -r requirements.txt
+    python main.py
 
-## Architecture
-- **app/core/**: crypto, mesh engine, SQLite storage
-- **app/ui/**: Kivy screens
-- **app/transports/**: LAN, BLE, LoRa interfaces
-- **spec/**: protocol and design docs
+## Gate before every commit
 
-## License
-By contributing, you agree your code is licensed under AGPLv3.
+    python -m compileall -q app main.py gateway.py relay
+    python tests/test_smoke.py
+    python tests/test_identity.py
+    python tests/test_outbox.py
+    python tests/test_contacts.py
+
+## Good first contributions
+- Reproduce an open issue in docs/ANDROID_EPIC.md on your device and post the log.
+- Add or correct Luganda and Swahili strings in app/locales.
+- Write a failing test for a bug you found.
+- Build the TCP discovery fallback.
+
+## Pull request flow
+- Fork, branch, small commits.
+- Run the gate and the four tests.
+- Describe what changed and paste evidence for behavior changes.
+- One topic per PR.
+
+## Shell note
+Maintainers develop in fish. Any script added to the repo must run in both fish and bash, or say clearly which one it targets.
